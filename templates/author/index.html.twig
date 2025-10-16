@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les Auteurs | Citations{% endblock %}
+
+{% block body %}
+    <p>
+    Découvrez les auteurs derrière mes citations favorites — des voix d’hier et d’aujourd’hui qui m’accompagnent, me questionnent et me rappellent la force intemporelle des mots. Ce site est une invitation à explorer leur héritage et à trouver, vous aussi, vos sources d’inspiration.
+    </p>
+    <p>
+        <a class="btn btn-primary btn-sm" href="{{path('author.create')}}">Créer un auteur</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Auteurs</th>
+                <th>Actions</th>
+            </tr>
+        <thead>
+        <tbody>
+        {% for author in authors %}
+            <tr>
+                <td>
+                    <a href="{{path('author.show', {id: author.id, slug: author.slug}) }}">{{ author.author}}</a>
+                </td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <a class="btn btn-primary btn-sm" href="{{path('author.edit', {id: author.id}) }}">Editer</a>
+                        <form action="{{path('author.delete', {id: author.id}) }}" method="post">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="submit" class="btn btn-danger btn-sm" >Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
