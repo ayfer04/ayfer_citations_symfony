@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Citations | Citations{% endblock %}
+
+{% block body %}
+    <h1>{{ quote.quote }} </h1>
+    <p>
+        {{ quote.explanation | sanitize_html}}
+    </p>
+{% endblock %}
