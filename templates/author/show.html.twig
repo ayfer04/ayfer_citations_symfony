@@ -5,6 +5,6 @@
 {% block body %}
     <h1>{{ author.author }} </h1>
     <p>
-        {{ author.biography | raw}}
+        {{ author.biography | sanitize_html}}
     </p>
 {% endblock %}
