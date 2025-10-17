@@ -3,17 +3,22 @@
 {% block title %}{{ author.author }} | Citations{% endblock %}
 
 {% block body %}
-    <h1>{{ author.author }}</h1>
+    <div class="row align-items-center mb-3">
+        {% if author.image %}
+            <div class="col-auto">
+                <img 
+                    src="{{ asset('uploads/authors/' ~ author.image) }}" 
+                    alt="{{ author.author }}" 
+                    class="img-fluid rounded" 
+                    style="max-width:120px;"
+                >
+            </div>
+        {% endif %}
+        <div class="col">
+            <h1 class="mb-0">{{ author.author }}</h1>
+        </div>
+    </div>
+    <br>
 
-    {% if author.image %}
-        <img 
-            src="{{ asset('uploads/authors/' ~ author.image) }}" 
-            alt="{{ author.author }}" 
-            style="max-width:200px; height:auto; margin-bottom:1rem;"
-        >
-    {% endif %}
-
-    <p>
-        {{ author.biography | sanitize_html }}
-    </p>
+    <p>{{ author.biography | sanitize_html }}</p>
 {% endblock %}

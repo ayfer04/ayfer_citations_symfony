@@ -19,10 +19,11 @@ class QuoteType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('quote')
-            ->add('explanation')
-            ->add('slug',  TextType::class, [
-                'required' =>false
+            ->add('quote',TextType::class, [
+                'label'   => 'Citation'
+            ])
+            ->add('explanation',TextType::class, [
+                'label'   => 'Explication'
             ])
             
             ->add('save', SubmitType::class, [

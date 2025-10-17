@@ -7,6 +7,7 @@ use PHPUnit\TextUI\Configuration\File;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Event\PostSubmitEvent;
 use Symfony\Component\Form\Event\PreSubmitEvent;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -20,13 +21,32 @@ class AuthorType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('author')
-            ->add('biography')
-            ->add('slug', TextType::class, [
-                'required' =>false
+            ->add('author',TextType::class, [
+                'label'   => 'Nom'
+            ])
+            ->add('biography',TextType::class, [
+                'label'   => 'Biographie'
+            ])
+            ->add('birthDate', DateType::class, [
+                'label'   => 'Date de naissance',
+                'required'=> false,
+                'widget'  => 'single_text',
+                'html5'   => false, 
+                'format'  => 'dd-MM-yyyy',   
+                'input'   => 'datetime_immutable', 
+                'attr'    => ['placeholder' => 'jj-mm-aaaa'],
+            ])
+            ->add('deathDate', DateType::class, [
+                'label'   => 'Date de décès',
+                'required'=> false,
+                'widget'  => 'single_text',
+                'html5'   => false,
+                'format'  => 'dd-MM-yyyy',
+                'input'   => 'datetime_immutable',
+                'attr'    => ['placeholder' => 'jj-mm-aaaa'],
             ])
             ->add('imageFile', FileType::class, [
-                'label' => 'Photo (JPG/PNG)',
+                'label' => 'Photo',
                 'mapped' => false,
                 'required' => false
             ])
