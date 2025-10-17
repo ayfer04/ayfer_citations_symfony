@@ -20,18 +20,32 @@
         <tbody>
         {% for author in authors %}
             <tr>
-                <td>
-                    <a href="{{path('author.show', {id: author.id, slug: author.slug}) }}">{{ author.author}}</a>
-                </td>
-                <td>
-                    <div class="d-flex gap-1">
-                        <a class="btn btn-primary btn-sm" href="{{path('author.edit', {id: author.id}) }}">Editer</a>
-                        <form action="{{path('author.delete', {id: author.id}) }}" method="post">
-                            <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" class="btn btn-danger btn-sm" >Supprimer</button>
-                        </form>
-                    </div>
-                </td>
+            <td style="width: 80px;">
+                    {% if author.image %}
+                        <img 
+                            src="{{ asset('uploads/authors/' ~ author.image) }}" 
+                            alt="{{ author.author }}" 
+                            style="width:60px; height:60px; object-fit:cover; border-radius:8px;"
+                        >
+                    {% else %}
+                        <img 
+                            src="{{ asset('images/default-author.jpg') }}"
+                            style="width:60px; height:60px; object-fit:cover; border-radius:8px;"
+                        >
+                    {% endif %}
+            </td>
+            <td>
+                <a href="{{path('author.show', {id: author.id, slug: author.slug}) }}">{{ author.author}}</a>
+            </td>
+            <td>
+                <div class="d-flex gap-1">
+                    <a class="btn btn-primary btn-sm" href="{{path('author.edit', {id: author.id}) }}">Editer</a>
+                    <form action="{{path('author.delete', {id: author.id}) }}" method="post">
+                        <input type="hidden" name="_method" value="DELETE">
+                        <button type="submit" class="btn btn-danger btn-sm" >Supprimer</button>
+                    </form>
+                </div>
+            </td>
             </tr>
         {% endfor %}
         </tbody>

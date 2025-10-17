@@ -3,9 +3,11 @@
 namespace App\Form;
 
 use App\Entity\Author;
+use PHPUnit\TextUI\Configuration\File;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Event\PostSubmitEvent;
 use Symfony\Component\Form\Event\PreSubmitEvent;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -22,6 +24,11 @@ class AuthorType extends AbstractType
             ->add('biography')
             ->add('slug', TextType::class, [
                 'required' =>false
+            ])
+            ->add('imageFile', FileType::class, [
+                'label' => 'Photo (JPG/PNG)',
+                'mapped' => false,
+                'required' => false
             ])
             ->add('save', SubmitType::class, [
                 'label'=> 'Envoyer',
