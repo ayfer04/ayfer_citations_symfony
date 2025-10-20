@@ -3,10 +3,15 @@
 namespace App\Entity;
 
 use App\Repository\QuoteRepository;
+use App\Validator\BanWord;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: QuoteRepository::class)]
+#[UniqueEntity('quote')]
+#[UniqueEntity('slug')]
+
 class Quote
 {
     #[ORM\Id]
@@ -15,6 +20,7 @@ class Quote
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[BanWord()]
     private ?string $quote = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
