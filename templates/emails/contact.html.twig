@@ -1,0 +1,13 @@
+<p>
+Une nouvelle demande de contact a été recue
+</p>
+
+<ul>
+    <li>Nom : {{ data.name }}</li>
+    <li>Email : {{ data.email }}</li>
+</ul>
+
+<p>
+    <strong>Message</strong>: <br>
+    {{ data.message | sanitize_html }}
+</p>
