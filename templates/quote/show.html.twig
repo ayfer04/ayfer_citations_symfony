@@ -3,7 +3,7 @@
 {% block title %}Liste des Citations | Citations{% endblock %}
 
 {% block body %}
-    <h1>{{ quote.quote }} </h1>
+    <h1>{{ quote.quote | sanitize_html }} </h1>
     <br>
     <p>
         {{ quote.explanation | sanitize_html}}

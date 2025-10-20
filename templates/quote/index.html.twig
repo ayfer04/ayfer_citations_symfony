@@ -23,7 +23,7 @@
         {% for quote in quotes %}
             <tr>
                 <td>
-                    <a href="{{path('quote.show', {id: quote.id, slug: quote.slug}) }}">{{ quote.quote}}</a>
+                    <a href="{{path('quote.show', {id: quote.id, slug: quote.slug}) }}">{{ quote.quote | sanitize_html}}</a>
                 </td>
                 <td>
                     <div class="d-flex gap-1">

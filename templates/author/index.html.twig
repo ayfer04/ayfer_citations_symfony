@@ -37,7 +37,7 @@
                     {% endif %}
             </td>
             <td>
-                <a href="{{path('author.show', {id: author.id, slug: author.slug}) }}">{{ author.author}}</a>
+                <a href="{{path('author.show', {id: author.id, slug: author.slug}) }}">{{ author.author | sanitize_html}}</a>
             </td>
             <td>
                 <div class="d-flex gap-1">
